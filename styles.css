@@ -1,0 +1,88 @@
+:root { --primary: #a5c39c; --dark: #2c3e50; }
+body { margin: 0; font-family: sans-serif; background: #f4f4f4; }
+
+/* Navigation & Logo */
+.main-nav { 
+    background: white; 
+    padding: 10px 15px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+}
+
+#iddedelogo img {
+    width: 200px; /* Taille fel PC */
+    height: auto;
+    display: block;
+}
+
+/* Slider */
+.slider-container { position: relative; width: 100%; height: 500px; overflow: hidden; }
+.slider { display: flex; height: 100%; transition: 0.6s ease-in-out; }
+.slide { min-width: 100%; height: 100%; }
+.slide img { width: 100%; height: 100%; object-fit:fill; }
+
+/* Grid */
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+.product-card { background: white; padding: 15px; border-radius: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
+.product-card img { width: 100%; height: 150px; object-fit: contain; }
+.btn-add {background: #000000;color: white;border: none;padding: 10px;width: 100%;border-radius: 5px;cursor: pointer;}
+.btn-add:hover { background: var(--primary); }
+
+/* Modal */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 3000; }
+.modal-content { background: white; padding: 25px; border-radius: 15px; width: 90%; max-width: 350px; text-align: center; }
+.modal-content input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+
+/* Sidebar */
+.cart-sidebar { position: fixed; right: -350px; top: 0; width: 300px; height: 100%; background: white; transition: 0.4s; z-index: 2000; box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1); }
+.cart-sidebar.active { right: 0; }
+.cart-header {background: #000000;color: white;padding: 15px;display: flex;justify-content: space-between;}
+
+#toutou button, #yes button, #wa button {
+    background: #000000; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; 
+}
+#yes{
+    padding-top: 5px;
+}
+
+.search-bar { display: flex; gap: 10px; padding: 20px 5%; max-width: 1200px; margin: auto; }
+.search-bar input { flex: 2; padding: 12px; border-radius: 8px; border: 3px solid #000000; }
+
+/* Image Zoom */
+.image-modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); justify-content: center; align-items: center; }
+#img-full { max-width: 90%; max-height: 85%; border-radius: 5px; animation: zoomIn 0.3s ease; }
+@keyframes zoomIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- Mobile Fixes --- */
+@media (max-width: 768px) {
+    /* Logo size lel telifoun */
+    #iddedelogo img {
+        width: 120px; 
+    }
+
+    .main-nav { padding: 5px 10px; }
+    
+    #toutou button, #yes button {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+    }
+
+    .slider-container { height: 200px; }
+    .slide img { object-fit: contain; }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .product-card img { height: 100px; }
+    .product-card h4 { font-size: 0.8rem; }
+    
+    .search-bar { flex-direction: column; padding: 10px; }
+}
